@@ -1,0 +1,15 @@
+services:
+  poirot-bot:
+    build: .
+    container_name: poirot-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+      - .env.txt
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - CHANNEL_ID=${CHANNEL_ID:-@alex_sanchez89}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+      - WEATHER_API_KEY=${WEATHER_API_KEY:-}
+      - IDLE_INTERVAL_SECONDS=${IDLE_INTERVAL_SECONDS:-7200}
